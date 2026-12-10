@@ -1,0 +1,15 @@
+# render.yaml
+services:
+  - type: web
+    name: auto-rat-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false # You set this in the Render Dashboard or GitHub Secrets
+      - key: SOCKET_IO_URL
+        value: https://your-netlify-url.com # Or your Render URL if self-hosting
+      - key: PORT
+        value: 10000
+    plan: free
