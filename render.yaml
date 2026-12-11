@@ -9,3 +9,4 @@ services:
         sync: false
       - key: SOCKET_IO_URL
         value: https://automaticrat1.netlify.app
+nodeVersion: 18 # <--- Add this line!
